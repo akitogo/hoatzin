@@ -352,17 +352,32 @@ public final class LibrarySync {
         return await chooseFirstSync?()
     }
 
+    /// Messages that name the platform's settings app and device.
+    private enum Texts {
+        #if os(macOS)
+        static var signIn: String { String(localized: "Sign in to iCloud in System Settings to sync the library.") }
+        static var restricted: String { String(localized: "iCloud is restricted on this Mac.") }
+        static var temporarilyUnavailable: String { String(localized: "iCloud is temporarily unavailable. Check your Apple Account in System Settings.") }
+        static var newerFormat: String { String(localized: "The library in iCloud comes from a newer Hoatzin. Update Hoatzin on this Mac to sync.") }
+        #else
+        static var signIn: String { String(localized: "Sign in to iCloud in Settings to sync the library.") }
+        static var restricted: String { String(localized: "iCloud is restricted on this device.") }
+        static var temporarilyUnavailable: String { String(localized: "iCloud is temporarily unavailable. Check your Apple Account in Settings.") }
+        static var newerFormat: String { String(localized: "The library in iCloud comes from a newer Hoatzin. Update Hoatzin on this device to sync.") }
+        #endif
+    }
+
     private func handle(_ error: Error) {
         NSLog("Hoatzin: iCloud sync failed: \(error)")
         switch error {
         case Failure.noAccount:
-            status = .unavailable(String(localized: "Sign in to iCloud in System Settings to sync the library."))
+            status = .unavailable(Texts.signIn)
         case Failure.restricted:
-            status = .unavailable(String(localized: "iCloud is restricted on this Mac."))
+            status = .unavailable(Texts.restricted)
         case Failure.temporarilyUnavailable:
-            status = .failed(String(localized: "iCloud is temporarily unavailable. Check your Apple Account in System Settings."))
+            status = .failed(Texts.temporarilyUnavailable)
         case Failure.newerFormat:
-            status = .failed(String(localized: "The library in iCloud comes from a newer Hoatzin. Update Hoatzin on this Mac to sync."))
+            status = .failed(Texts.newerFormat)
         case Failure.deletedInICloud:
             // Deleted in System Settings → iCloud: take that as a wish to stop syncing.
             state = State()
@@ -379,9 +394,9 @@ public final class LibrarySync {
             case .quotaExceeded:
                 status = .failed(String(localized: "Your iCloud storage is full."))
             case .notAuthenticated:
-                status = .unavailable(String(localized: "Sign in to iCloud in System Settings to sync the library."))
+                status = .unavailable(Texts.signIn)
             case .accountTemporarilyUnavailable:
-                status = .failed(String(localized: "iCloud is temporarily unavailable. Check your Apple Account in System Settings."))
+                status = .failed(Texts.temporarilyUnavailable)
             default:
                 status = .failed(error.localizedDescription)
             }

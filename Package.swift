@@ -13,7 +13,7 @@ let package = Package(
         .executable(name: "hoatzin-mcp", targets: ["hoatzin-mcp"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/migueldeicaza/SwiftTerm", from: "1.99.4"),
+        .package(url: "https://github.com/migueldeicaza/SwiftTerm", from: "1.99.6"),
     ],
     targets: [
         // Library model, iCloud sync, Proxmox API and Keychain: no AppKit, builds for iOS too.
