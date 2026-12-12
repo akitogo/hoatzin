@@ -16,6 +16,9 @@ iTerm2, Terminal or a built-in terminal tab (based on
 **[Download the latest release](https://github.com/akitogo/hoatzin/releases/latest)**: a signed
 app, notarized by Apple, for macOS 14 or later (see [Download](#download)).
 
+**On iPhone and iPad:** [Hoatzin for iPhone and iPad](https://github.com/akitogo/hoatzin-ios) shows the same library through
+iCloud sync, with an SSH terminal and the Proxmox graphs. It is coming to the App Store.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/main-dark.png">
   <img src="docs/screenshots/main-light.png" alt="Hoatzin's main window: folders with SSH hosts and a Proxmox cluster with its nodes, VMs and containers in the sidebar, and the cluster's guests in the overview">
@@ -162,7 +165,7 @@ and the launch stops with a message in the terminal. Refusals are logged as
 
 Right-click an SSH connection, a Proxmox server, a node or a guest and choose *Add to Favorites*.
 The sidebar then shows them in a group *Favorites* above the *Library*. Favorites are kept in the
-library, so iCloud sync brings them to your other Macs and to Hoatzin on iPhone and iPad. A
+library, so iCloud sync brings them to your other Macs and to [Hoatzin on iPhone and iPad](https://github.com/akitogo/hoatzin-ios). A
 favourite guest keeps its name while its server isn't loaded yet.
 
 ## Sidebar filter
@@ -187,8 +190,8 @@ that tells hosts apart. *Settings → Sidebar* switches to shortening at the end
 ## iCloud sync
 
 *Settings → Library → Sync with iCloud* keeps folders, connections and Proxmox servers the same
-on all your Macs signed in to the same iCloud account. Passwords are never part of it: they stay
-in each Mac's Keychain.
+on all your Macs, and in [Hoatzin for iPhone and iPad](https://github.com/akitogo/hoatzin-ios), signed in to the same iCloud
+account. Passwords are never part of it: they stay in each device's Keychain.
 
 * **Private and encrypted:** the library is one record in your private CloudKit database, stored
   in encrypted fields. Only your devices hold the keys; Apple and Akitogo can't read it.
@@ -339,6 +342,9 @@ Needs Xcode. Without a Developer ID certificate the app is signed ad hoc and run
 without a provisioning profile of your own it has no iCloud sync. Signing, notarization, releases,
 what the build script does and the switches for testing are in
 [docs/development.md](docs/development.md).
+
+The iPhone and iPad app lives in [its own repository](https://github.com/akitogo/hoatzin-ios). It uses this repository's
+`HoatzinCore` and `HoatzinUI` libraries from a checkout next to it.
 
 ## License
 
