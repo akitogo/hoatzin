@@ -55,6 +55,8 @@ public final class ProxmoxClient: NSObject, URLSessionDelegate, @unchecked Senda
     private let lock = NSLock()
     private var _pinned: String?
     private var _lastFingerprint: String?
+    /// Whether this client refused the certificate of the last request.
+    private var _lastRejected = false
     private var _ticket: String?
     private var _csrf: String?
     private var _user: String?
@@ -185,16 +187,18 @@ public final class ProxmoxClient: NSObject, URLSessionDelegate, @unchecked Senda
                 .joined(separator: "&").data(using: .utf8)
         }
 
-        lock.withLock { _lastFingerprint = nil }
+        lock.withLock {
+            _lastFingerprint = nil
+            _lastRejected = false
+        }
         let data: Data
         let response: URLResponse
         do {
             (data, response) = try await session.data(for: request)
         } catch let error as URLError {
-            let (fingerprint, pinned) = lock.withLock { (_lastFingerprint, _pinned) }
-            if let fingerprint, [.cancelled, .serverCertificateUntrusted, .serverCertificateHasUnknownRoot,
-                                  .serverCertificateNotYetValid, .serverCertificateHasBadDate, .secureConnectionFailed].contains(error.code) {
-                throw ProxmoxError.untrustedCertificate(fingerprint: fingerprint, changed: pinned != nil)
+            let (fingerprint, pinned, rejected) = lock.withLock { (_lastFingerprint, _pinned, _lastRejected) }
+            if let problem = Self.certificateProblem(rejected: rejected, fingerprint: fingerprint, pinned: pinned) {
+                throw problem
             }
             throw ProxmoxError.transport(error.localizedDescription)
         }
@@ -213,6 +217,15 @@ public final class ProxmoxClient: NSObject, URLSessionDelegate, @unchecked Senda
         return (http.statusCode, json)
     }
 
+    /// The certificate question behind a failed request, if there is one. Only a certificate this
+    /// client refused needs the user's decision, and it changed if a different one was pinned. A
+    /// failure after the certificate was accepted, such as one from App Transport Security or a
+    /// cancelled task, is not about the certificate.
+    static func certificateProblem(rejected: Bool, fingerprint: String?, pinned: String?) -> ProxmoxError? {
+        guard rejected, let fingerprint else { return nil }
+        return .untrustedCertificate(fingerprint: fingerprint, changed: pinned != nil)
+    }
+
     // MARK: URLSessionDelegate
 
     public func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge,
@@ -224,7 +237,10 @@ public final class ProxmoxClient: NSObject, URLSessionDelegate, @unchecked Senda
             return
         }
         let result = TLSFingerprint.evaluate(trust, pinned: pinned)
-        lock.withLock { _lastFingerprint = result.fingerprint }
+        lock.withLock {
+            _lastFingerprint = result.fingerprint
+            _lastRejected = !result.accepted
+        }
         if result.accepted {
             completionHandler(.useCredential, URLCredential(trust: trust))
         } else {

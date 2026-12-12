@@ -208,7 +208,7 @@
 "Certificate changed — %@" = "Zertifikat geändert – %@";
 "Trust certificate — %@?" = "Zertifikat vertrauen – %@?";
 "The certificate of %@:%@ is different from the one you trusted before. Only continue if you renewed it." = "Das Zertifikat von %1$@:%2$@ unterscheidet sich von dem, dem du bisher vertraut hast. Fahre nur fort, wenn du es erneuert hast.";
-"%@:%@ uses a certificate macOS does not trust (normal for Proxmox' self-signed certificate). Compare the fingerprint with Datacenter › Node › System › Certificates." = "%1$@:%2$@ verwendet ein Zertifikat, dem macOS nicht vertraut (normal beim selbstsignierten Zertifikat von Proxmox). Vergleiche den Fingerabdruck mit Rechenzentrum › Knoten › System › Zertifikate.";
+"%@:%@ uses a certificate the system does not trust (normal for Proxmox' self-signed certificate). Compare the fingerprint with Datacenter › Node › System › Certificates." = "%1$@:%2$@ verwendet ein Zertifikat, dem das System nicht vertraut (normal beim selbstsignierten Zertifikat von Proxmox). Vergleiche den Fingerabdruck mit Rechenzentrum › Knoten › System › Zertifikate.";
 "Trust" = "Vertrauen";
 "The server certificate changed (%@)." = "Das Serverzertifikat hat sich geändert (%@).";
 "Untrusted server certificate (%@)." = "Nicht vertrauenswürdiges Serverzertifikat (%@).";

@@ -35,6 +35,17 @@ Texts in the core are looked up in the app's main bundle, so their German transl
 `Resources/de.lproj` like the app's, and the translation check covers both. An iOS app needs them
 in its own strings files.
 
+**Proxmox certificates.** Proxmox servers use a self-signed certificate by default. Hoatzin checks
+it itself: it accepts only the certificate whose fingerprint the user confirmed (`TLSFingerprint`,
+`ProxmoxClient`).
+
+App Transport Security would refuse such a certificate even after Hoatzin accepted it. That
+happens on public addresses and full host names; private addresses were not affected. URLSession
+then fails with error -1200.
+
+So `Resources/Info.plist` turns ATS off (`NSAllowsArbitraryLoads`). The iOS app does the same in
+`Config/Info.plist`.
+
 The iOS SDK isn't needed to check that the core still builds without AppKit. Mac Catalyst uses the
 iOS frameworks and the core's iOS code paths:
 

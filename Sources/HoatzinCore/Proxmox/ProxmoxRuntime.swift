@@ -272,7 +272,7 @@ public final class ProxmoxRuntime {
                     title: changed ? String(localized: "Certificate changed — \(name)") : String(localized: "Trust certificate — \(name)?"),
                     message: changed
                         ? String(localized: "The certificate of \(client.host):\(String(client.port)) is different from the one you trusted before. Only continue if you renewed it.")
-                        : String(localized: "\(client.host):\(String(client.port)) uses a certificate macOS does not trust (normal for Proxmox' self-signed certificate). Compare the fingerprint with Datacenter › Node › System › Certificates."),
+                        : String(localized: "\(client.host):\(String(client.port)) uses a certificate the system does not trust (normal for Proxmox' self-signed certificate). Compare the fingerprint with Datacenter › Node › System › Certificates."),
                     fingerprint: fingerprint,
                     changed: changed
                 )
