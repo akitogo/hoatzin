@@ -17,7 +17,8 @@ iTerm2, Terminal or a built-in terminal tab (based on
 app, notarized by Apple, for macOS 14 or later (see [Download](#download)).
 
 **On iPhone and iPad:** [Hoatzin for iPhone and iPad](https://github.com/akitogo/hoatzin-ios) shows the same library through
-iCloud sync, with an SSH terminal and the Proxmox graphs. It is coming to the App Store.
+iCloud sync, with an SSH terminal and the Proxmox graphs. It's free on the
+[App Store](https://apps.apple.com/app/id6839771262).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/main-dark.png">
